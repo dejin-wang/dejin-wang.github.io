@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dejin-wang.github.io/sitemap.xml
