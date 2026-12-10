@@ -84,7 +84,6 @@
   .nav a.l[href="#research"] { --nc: var(--c-teal); }
   .nav a.l[href="#education"] { --nc: var(--c-violet); }
   .nav a.l[href="#honors"] { --nc: var(--c-amber); }
-  .nav a.l[href="#service"] { --nc: var(--c-blue); }
   .nav a.l[href="#personal"] { --nc: var(--c-green); }
   .nav a.l:hover { color: var(--nc); background: var(--surface); background: color-mix(in srgb, var(--nc) 9%, transparent); text-decoration: none; }
   .nav a.l:hover svg { opacity: 1; transform: translateY(-1px); }
@@ -319,21 +318,6 @@
   .elist .t { font-weight: 600; color: var(--head); }
   .elist .v { color: var(--muted); font-style: italic; }
 
-  /* Teaching & service */
-  #service .eyebrow { color: var(--c-blue); }
-  .svc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 48px; align-items: start; }
-  .svc-grid h3 { font-family: Inter, system-ui, sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
-  .teach { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  .teach li { padding: 14px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
-  .teach .c { font-weight: 600; color: var(--head); font-size: .95rem; }
-  .teach .w { font-size: .86rem; color: var(--muted); }
-  .rev-total { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; font-size: .92rem; color: var(--muted); }
-  .rev-total b { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; line-height: 1; color: var(--c-blue); }
-  .revs { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
-  .revs li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; font-size: .87rem; }
-  .revs li span:first-child { font-weight: 600; color: var(--head); }
-  .revs .n { flex: none; font-size: .75rem; font-weight: 700; color: var(--c-blue); background: var(--c-blue-bg); border-radius: 999px; padding: 1px 8px; font-variant-numeric: tabular-nums; }
-
   /* Personal */
   .tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin-bottom: 20px; }
   .tabs button { border: 0; background: none; color: var(--muted); font: inherit; font-size: .86rem; font-weight: 600; padding: 7px 16px; border-radius: 7px; cursor: pointer; }
@@ -386,8 +370,6 @@
     .news-row > #news .news .hidden { display: none; }
     .news-row > #news .news.open .hidden { display: grid; }
     .news-row > #news .more { display: inline-flex; }
-    .svc-grid { grid-template-columns: minmax(0, 1fr); }
-    .svc-grid > div + div { margin-top: 32px; }
     .side { margin-bottom: 40px; }
     .poster-col { max-width: 560px; margin-bottom: 40px; }
     .side { position: static; display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 0 24px; align-items: start; }
@@ -398,7 +380,7 @@
     .contact-list { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
   }
   /* Tablets and phones: the links get their own row under the name (it scrolls sideways when needed) */
-  @media (max-width: 920px) {
+  @media (max-width: 880px) {
     html { scroll-padding-top: 118px; }
     .nav .in { flex-wrap: wrap; min-height: 0; padding: 10px 32px 0; row-gap: 4px; }
     .nav-links { order: 3; flex: 1 0 100%; overflow-x: auto; scrollbar-width: none; margin: 0 -32px; padding: 0 26px 8px; }
@@ -438,8 +420,6 @@
     .earlier summary { padding: 12px 16px; flex-wrap: wrap; }
     .elist { padding: 4px 16px 12px; }
     .elist li { grid-template-columns: 1fr; gap: 0; }
-    .revs { grid-template-columns: 1fr 1fr; gap: 6px; }
-    .revs li { padding: 7px 10px; font-size: .82rem; }
     .edu .loc { text-align: left; }
     .honors li { grid-template-columns: 1fr; gap: 0; padding: 12px 16px; }
     .photos { grid-template-columns: repeat(2, 1fr); }
@@ -464,9 +444,9 @@
   @media (min-width: 2400px) { body { zoom: 1.38; } }
   /* Gentle rise-in as content scrolls into view */
   @keyframes rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
-  .js :is(.sec-head, .interests li, .poster-col figure, .pubs .pub, .edu li, .pair-row .honors, .photos img, .teach li, .revs) { opacity: 0; }
-  .js :is(.sec-head, .interests li, .poster-col figure, .pubs .pub, .edu li, .pair-row .honors, .photos img, .teach li, .revs).in { opacity: 1; animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
-  @media (prefers-reduced-motion: reduce) { .js :is(.sec-head, .interests li, .poster-col figure, .pubs .pub, .edu li, .pair-row .honors, .photos img, .teach li, .revs) { opacity: 1; } }
+  .js :is(.sec-head, .interests li, .poster-col figure, .pubs .pub, .edu li, .pair-row .honors, .photos img) { opacity: 0; }
+  .js :is(.sec-head, .interests li, .poster-col figure, .pubs .pub, .edu li, .pair-row .honors, .photos img).in { opacity: 1; animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
+  @media (prefers-reduced-motion: reduce) { .js :is(.sec-head, .interests li, .poster-col figure, .pubs .pub, .edu li, .pair-row .honors, .photos img) { opacity: 1; } }
 </style>
 </head>
 <body>
@@ -494,7 +474,6 @@
       <a class="l" href="#research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5M10.5 3v6.2L5.2 18.4A1.7 1.7 0 0 0 6.7 21h10.6a1.7 1.7 0 0 0 1.5-2.6L13.5 9.2V3"/><path d="M7.6 15h8.8"/></svg>Research</a>
       <a class="l" href="#education"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 10 5-10 5L2 9z"/><path d="M6 11.2V16c1.8 1.4 3.8 2.1 6 2.1s4.2-.7 6-2.1v-4.8M22 9v5"/></svg>Education</a>
       <a class="l" href="#honors"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m8.7 13-1.4 8 4.7-2.6 4.7 2.6-1.4-8"/></svg>Honors</a>
-      <a class="l" href="#service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 5.5h2a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2h2"/><path d="m8.5 14 2.3 2.3 4.7-4.8"/></svg>Service</a>
       <a class="l" href="#personal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.5-7.2-10.1A4 4 0 0 1 12 7.4a4 4 0 0 1 7.2 2.5C19.2 15.5 12 20 12 20z"/></svg>Personal</a>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to eye-care mode"><svg class="s moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="s sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.1M12 19.3v2.1M4.7 4.7l1.5 1.5M17.8 17.8l1.5 1.5M2.6 12h2.1M19.3 12h2.1M4.7 19.3l1.5-1.5M17.8 6.2l1.5-1.5"/></svg></button>
@@ -749,36 +728,6 @@
   </section>
   </div>
 
-  <div class="band band-service">
-  <section id="service">
-    <div class="sec-head"><div><p class="eyebrow">Community</p><h2>Teaching &amp; Service</h2></div></div>
-    <div class="svc-grid">
-      <div>
-        <h3>Teaching</h3>
-        <ul class="teach">
-          <li><div class="c">Teaching Assistant, Probability and Engineering Economy for Civil Engineering</div><div class="w">Northeastern University, College of Engineering · 2026</div></li>
-          <li><div class="c">Teaching Assistant, Undergraduate Physics Laboratory</div><div class="w">Nankai University, School of Physics · 2023–2024</div></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Peer review</h3>
-        <p class="rev-total"><b>28</b> reviews for journals and conferences since 2025</p>
-        <ul class="revs">
-          <li><span>IEEE T-ITS</span><span class="n">8</span></li>
-          <li><span>IEEE ITSC</span><span class="n">5</span></li>
-          <li><span>IEEE IV</span><span class="n">4</span></li>
-          <li><span>IEEE OJVT</span><span class="n">3</span></li>
-          <li><span>L4DC</span><span class="n">3</span></li>
-          <li><span>IEEE ICRA</span><span class="n">2</span></li>
-          <li><span>ACC</span><span class="n">1</span></li>
-          <li><span>IEEE CDC</span><span class="n">1</span></li>
-          <li><span>Information Sciences</span><span class="n">1</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-  </div>
-
   <div class="band band-personal">
   <section id="personal">
     <div class="sec-head"><div><p class="eyebrow">Beyond research</p><h2>Personal Interests</h2></div></div>
@@ -944,7 +893,7 @@
   toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
 
   // Gentle rise-in: items entering the screen together are staggered slightly
-  const revealEls = document.querySelectorAll('.sec-head, .interests li, .poster-col figure, .pubs .pub, .edu li, .pair-row .honors, .photos img, .teach li, .revs');
+  const revealEls = document.querySelectorAll('.sec-head, .interests li, .poster-col figure, .pubs .pub, .edu li, .pair-row .honors, .photos img');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver(entries => {
       entries.filter(e => e.isIntersecting)
